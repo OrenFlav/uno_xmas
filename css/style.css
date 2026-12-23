@@ -1,0 +1,334 @@
+/* ===== Christmas site — festive, animated, meme-y ===== */
+
+:root {
+  --night-top: #0B1D3A;
+  --night-bottom: #123B6D;
+  --cream: #FFF6E9;
+  --red: #E53935;
+  --gold: #FFD166;
+  --green: #1E8A4C;
+  --ink: #22304A;
+  --radius: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(180deg, var(--night-top) 0%, var(--night-bottom) 55%, #1A4A85 100%);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Sky & effects ---------- */
+#snow { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+.sky { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+.sleigh {
+  position: absolute;
+  top: 12%;
+  left: -260px;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: sleigh-fly 16s linear infinite;
+  animation-delay: 3s;
+  filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.5));
+}
+.sleigh .sleigh-body { transform: scaleX(-1); }
+.sleigh .reindeer { letter-spacing: -14px; margin-right: -12px; }
+@keyframes sleigh-fly {
+  0% { transform: translateX(0) translateY(0) rotate(4deg); }
+  25% { transform: translateX(30vw) translateY(-24px) rotate(-3deg); }
+  50% { transform: translateX(60vw) translateY(6px) rotate(3deg); }
+  75% { transform: translateX(85vw) translateY(-16px) rotate(-2deg); }
+  100% { transform: translateX(115vw) translateY(0) rotate(4deg); }
+}
+
+.float-emoji {
+  position: absolute;
+  top: var(--fe-x, 10%);
+  left: var(--fe-x, 10%);
+  font-size: var(--fe-s, 28px);
+  animation: float-drift 7s ease-in-out infinite;
+  animation-delay: var(--fe-d, 0s);
+  opacity: 0.8;
+}
+@keyframes float-drift {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+/* ---------- Tree stage ---------- */
+.tree-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 30px;
+}
+
+.tree {
+  width: min(420px, 82vw);
+  filter: drop-shadow(0 0 40px rgba(255, 209, 102, 0.18));
+  animation: tree-spin 14s linear infinite;
+  transform-style: preserve-3d;
+}
+@keyframes tree-spin {
+  0% { transform: perspective(900px) rotateY(0deg); }
+  100% { transform: perspective(900px) rotateY(360deg); }
+}
+
+.tree-star { animation: star-spin 4s linear infinite; transform-origin: 200px 76px; }
+@keyframes star-spin { to { transform: rotate(360deg); } }
+
+.star-rays { filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.9)); animation: star-glow 2s ease-in-out infinite alternate; }
+@keyframes star-glow {
+  from { filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.6)); }
+  to { filter: drop-shadow(0 0 18px rgba(255, 209, 102, 1)); }
+}
+
+.twinkle { animation: twinkle 1.6s ease-in-out infinite; transform-origin: center; }
+.t2 { animation-delay: 0.35s; } .t3 { animation-delay: 0.7s; }
+.t4 { animation-delay: 1.05s; } .t5 { animation-delay: 1.4s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; r: 9; } 50% { opacity: 0.35; } }
+
+.garland { animation: garland-glow 1.8s ease-in-out infinite alternate; }
+@keyframes garland-glow { from { opacity: 0.6; } to { opacity: 1; } }
+
+/* gifts */
+.gift { cursor: pointer; transition: transform 0.2s ease; }
+.gift:hover { transform: translateY(-4px); }
+.gift:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#giftBox { animation: gift-wiggle 2.4s ease-in-out infinite; transform-origin: 135px 414px; }
+@keyframes gift-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  82% { transform: rotate(0deg); }
+  86% { transform: rotate(-5deg); }
+  90% { transform: rotate(5deg); }
+  94% { transform: rotate(-4deg); }
+  98% { transform: rotate(3deg); }
+}
+/* staggered wiggle so the other gifts wiggle at different moments */
+.gifts .gift:nth-child(2) { animation: gift-wiggle 2.4s ease-in-out infinite; animation-delay: 0.8s; transform-origin: 263px 394px; }
+.gifts .gift:nth-child(3) { animation: gift-wiggle 2.4s ease-in-out infinite; animation-delay: 1.6s; transform-origin: 202px 413px; }
+
+/* ---------- Characters ---------- */
+.character {
+  position: absolute;
+  width: clamp(70px, 14vw, 110px);
+  bottom: 30px;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
+  z-index: 3;
+}
+.santa { left: calc(50% - min(300px, 46vw) - 90px); animation: santa-bob 3s ease-in-out infinite; }
+.grinch { right: calc(50% - min(300px, 46vw) - 90px); animation: grinch-sneak 4s ease-in-out infinite; }
+
+@keyframes santa-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+@keyframes grinch-sneak {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  30% { transform: translateX(-10px) rotate(-4deg); }
+  60% { transform: translateX(6px) rotate(3deg); }
+}
+
+@media (max-width: 700px) {
+  .santa { left: 4px; }
+  .grinch { right: 4px; }
+}
+
+/* ---------- Gift surprise popup ---------- */
+.gift-surprise {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 29, 58, 0.75);
+  backdrop-filter: blur(3px);
+  animation: fade-in 0.3s ease both;
+}
+.surprise-card {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 40px 34px;
+  max-width: 420px;
+  margin: 20px;
+  text-align: center;
+  border: 4px solid var(--gold);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.surprise-emoji { font-size: 52px; margin-bottom: 12px; }
+.friend-name { color: var(--red); }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.4) rotate(-6deg); }
+  to { opacity: 1; transform: scale(1) rotate(-1deg); }
+}
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding: 20px 16px 10px; position: relative; z-index: 2; }
+
+.xmas-title {
+  font-family: 'Mountains of Christmas', cursive;
+  line-height: 0.95;
+  text-shadow: 0 4px 18px rgba(255, 209, 102, 0.35);
+}
+.title-line { display: block; font-size: clamp(2.2rem, 7vw, 3.6rem); color: var(--gold); }
+.title-big { font-size: clamp(3.2rem, 11vw, 5.6rem); color: #fff; position: relative; }
+.snow-cap { position: absolute; top: -18px; right: -34px; font-size: 0.45em; animation: float-drift 4s ease-in-out infinite; }
+
+.hero-sub { margin-top: 14px; font-weight: 700; opacity: 0.85; animation: hint-pulse 2s ease-in-out infinite; }
+@keyframes hint-pulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+
+/* ---------- Message ---------- */
+.scene { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; padding: 42px 22px; text-align: center; }
+
+.message-card {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 42px 34px;
+  max-width: 560px;
+  margin: 0 auto;
+  border: 3px solid var(--gold);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  animation: rise-in 0.8s ease both;
+}
+.message-sticker { font-size: 44px; }
+.message-card h2, .memes-title {
+  font-family: 'Mountains of Christmas', cursive;
+  color: var(--red);
+  font-size: 1.9rem;
+  margin: 8px 0 12px;
+}
+.message-text { line-height: 1.8; font-weight: 700; }
+.message-sign { margin-top: 16px; font-weight: 800; color: var(--green); font-style: italic; }
+
+/* ---------- Scattered meme polaroids ---------- */
+.memes-title { color: var(--gold); font-size: 2.2rem; margin-bottom: 8px; }
+.memes-sub { opacity: 0.8; font-weight: 700; margin-bottom: 26px; }
+
+.meme-floor {
+  --w: min(260px, 58vw);
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  /* always tall enough for all three photos, on any screen */
+  height: calc(var(--w) * 3.95 + 20px);
+}
+.meme-polaroid {
+  position: absolute;
+  width: var(--w);
+  left: calc(50% + var(--w) * (var(--x, 0) - 0.5));
+  top: calc(var(--w) * var(--y, 0));
+  background: #fff;
+  color: #333;
+  border-radius: 10px;
+  padding: 10px 10px 12px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--rot, -4deg));
+  transition: transform 0.25s ease, z-index 0s;
+  animation: toss-in 0.8s cubic-bezier(0.25, 1.2, 0.45, 1) both;
+  animation-delay: var(--delay, 0s);
+  cursor: pointer;
+}
+.meme-polaroid:hover { transform: rotate(0deg) scale(1.06); z-index: 20; }
+
+.meme-polaroid .frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #EFEAE0;
+}
+.meme-polaroid .frame { position: relative; }
+.meme-polaroid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.meme-polaroid .slot-label { color: #999; font-weight: 800; }
+
+.meme-caption {
+  margin-top: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  text-align: center;
+}
+
+@keyframes toss-in {
+  from { opacity: 0; transform: translateY(-140px) rotate(calc(var(--rot, 0deg) + 30deg)) scale(0.4); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)) scale(1); }
+}
+
+/* ---------- Secret note ---------- */
+.secret-note { padding-bottom: 80px; }
+.secret-note p {
+  display: inline-block;
+  background: rgba(255, 246, 233, 0.12);
+  border: 1px solid rgba(255, 246, 233, 0.35);
+  color: var(--cream);
+  font-weight: 800;
+  padding: 13px 26px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- Music button ---------- */
+.music-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: rgba(255, 246, 233, 0.15);
+  backdrop-filter: blur(4px);
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.music-btn:hover { transform: scale(1.1); }
+.music-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.music-btn.playing { animation: music-spin 3s linear infinite; }
+@keyframes music-spin { to { transform: rotate(360deg); } }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tree, .tree-star, .star-rays, .twinkle, .garland, #giftBox,
+  .sleigh, .float-emoji, .character, .santa, .grinch, .snow-cap,
+  .hero-sub, .music-btn.playing { animation: none !important; }
+  .meme-polaroid, .message-card { animation-duration: 0.01s; animation-delay: 0s; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 560px) {
+  .scene { padding: 32px 14px; }
+  .message-card { padding: 32px 20px; }
+}

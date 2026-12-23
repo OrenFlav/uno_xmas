@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maligayang Pasko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=3" />
+  </head>
+  <body>
+    <!-- Snow, sleigh flyby, floating emoji -->
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="sky" aria-hidden="true">
+      <div class="sleigh" id="sleigh">
+        🌙<span class="sleigh-body">🛷</span
+        ><span class="reindeer">🦌🦌🦌</span>
+      </div>
+      <span class="float-emoji" style="--fe-x: 6%; --fe-d: 0s; --fe-s: 34px"
+        >⭐</span
+      >
+      <span class="float-emoji" style="--fe-x: 82%; --fe-d: 2s; --fe-s: 30px"
+        >❄️</span
+      >
+      <span class="float-emoji" style="--fe-x: 14%; --fe-d: 4s; --fe-s: 26px"
+        >🎁</span
+      >
+      <span class="float-emoji" style="--fe-x: 70%; --fe-d: 1s; --fe-s: 28px"
+        >✨</span
+      >
+      <span class="float-emoji" style="--fe-x: 40%; --fe-d: 3s; --fe-s: 24px"
+        >🍬</span
+      >
+      <span class="float-emoji" style="--fe-x: 90%; --fe-d: 5s; --fe-s: 30px"
+        >⛄</span
+      >
+    </div>
+
+    <!-- ===== THE TREE (always on stage) ===== -->
+    <div class="tree-wrap">
+      <svg
+        class="tree"
+        viewBox="0 0 400 460"
+        role="img"
+        aria-label="Christmas tree with gifts and a star"
+      >
+        <defs>
+          <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFE9A8" />
+            <stop offset="100%" stop-color="#FFB800" />
+          </linearGradient>
+          <linearGradient id="giftA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E53935" />
+            <stop offset="100%" stop-color="#B71C1C" />
+          </linearGradient>
+          <linearGradient id="giftB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#42A5F5" />
+            <stop offset="100%" stop-color="#1565C0" />
+          </linearGradient>
+          <linearGradient id="giftC" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#AB47BC" />
+            <stop offset="100%" stop-color="#6A1B9A" />
+          </linearGradient>
+        </defs>
+
+        <!-- star (spins & glows, sits above the tree) -->
+        <g class="tree-star">
+          <path
+            class="star-rays"
+            d="M200 30 L212 58 L242 62 L220 82 L226 112 L200 96 L174 112 L180 82 L158 62 L188 58 Z"
+            fill="url(#starGrad)"
+          />
+        </g>
+
+        <!-- trunk -->
+        <rect x="182" y="392" width="36" height="52" rx="6" fill="#6D4C2F" />
+
+        <!-- tree tiers -->
+        <g class="tree-body">
+          <path d="M200 78 L288 210 L112 210 Z" fill="#1E8A4C" />
+          <path d="M200 148 L318 292 L82 292 Z" fill="#17743F" />
+          <path d="M200 226 L352 404 L48 404 Z" fill="#0F5F33" />
+        </g>
+
+        <!-- snow dust on tiers -->
+        <g fill="#EAF6FF" opacity="0.9">
+          <path d="M200 78 L214 98 Q200 106 186 98 Z" />
+          <path
+            d="M170 190 Q185 200 200 190 Q215 200 230 190 L238 202 Q200 214 162 202 Z"
+            opacity="0.85"
+          />
+          <path
+            d="M128 268 Q148 280 168 268 Q188 280 208 268 Q228 280 248 268 L258 282 Q200 298 118 282 Z"
+            opacity="0.8"
+          />
+        </g>
+
+        <!-- ornaments (twinkle) -->
+        <g class="ornaments">
+          <circle cx="176" cy="186" r="9" fill="#FF5A5F" class="twinkle t1" />
+          <circle cx="228" cy="196" r="9" fill="#FFD166" class="twinkle t2" />
+          <circle cx="200" cy="252" r="10" fill="#4FC3F7" class="twinkle t3" />
+          <circle cx="156" cy="264" r="9" fill="#FFD166" class="twinkle t4" />
+          <circle cx="248" cy="270" r="9" fill="#FF5A5F" class="twinkle t5" />
+          <circle cx="200" cy="330" r="10" fill="#FFD166" class="twinkle t2" />
+          <circle cx="150" cy="346" r="10" fill="#B388FF" class="twinkle t1" />
+          <circle cx="252" cy="352" r="10" fill="#4FC3F7" class="twinkle t3" />
+          <circle cx="200" cy="386" r="9" fill="#FF5A5F" class="twinkle t4" />
+          <circle cx="118" cy="382" r="8" fill="#FFD166" class="twinkle t5" />
+          <circle cx="286" cy="386" r="8" fill="#B388FF" class="twinkle t2" />
+          <!-- lights garland -->
+          <path
+            d="M132 240 Q200 274 268 240"
+            fill="none"
+            stroke="#FFE082"
+            stroke-width="3"
+            stroke-dasharray="1 14"
+            stroke-linecap="round"
+            class="garland"
+          />
+          <path
+            d="M108 320 Q200 362 292 320"
+            fill="none"
+            stroke="#FF8A80"
+            stroke-width="3"
+            stroke-dasharray="1 14"
+            stroke-linecap="round"
+            class="garland"
+          />
+        </g>
+
+        <!-- gifts under the tree -->
+        <g class="gifts">
+          <g class="gift" id="giftBox">
+            <rect
+              x="106"
+              y="368"
+              width="58"
+              height="46"
+              rx="6"
+              fill="url(#giftA)"
+            />
+            <rect x="98" y="356" width="74" height="16" rx="6" fill="#C62828" />
+            <rect x="129" y="356" width="12" height="58" fill="#FFD166" />
+            <path d="M135 356 C120 340 108 348 118 356 Z" fill="#FFD166" />
+            <path d="M135 356 C150 340 162 348 152 356 Z" fill="#FFD166" />
+          </g>
+          <g class="gift">
+            <rect
+              x="238"
+              y="374"
+              width="50"
+              height="40"
+              rx="6"
+              fill="url(#giftB)"
+            />
+            <rect
+              x="232"
+              y="364"
+              width="62"
+              height="14"
+              rx="6"
+              fill="#1E88E5"
+            />
+            <rect x="257" y="364" width="10" height="50" fill="#FFF3E0" />
+          </g>
+          <g class="gift">
+            <rect
+              x="180"
+              y="396"
+              width="44"
+              height="34"
+              rx="5"
+              fill="url(#giftC)"
+            />
+            <rect
+              x="175"
+              y="388"
+              width="54"
+              height="12"
+              rx="5"
+              fill="#8E24AA"
+            />
+            <rect x="196" y="388" width="9" height="42" fill="#FFD166" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Santa & the Grinch -->
+      <svg
+        class="character santa"
+        viewBox="0 0 120 130"
+        role="img"
+        aria-label="Santa"
+      >
+        <ellipse cx="60" cy="120" rx="34" ry="8" fill="rgba(0,0,0,0.15)" />
+        <path d="M28 118 Q26 66 60 62 Q94 66 92 118 Z" fill="#C62828" />
+        <path d="M30 100 Q60 112 90 100 L91 112 Q60 124 29 112 Z" fill="#111" />
+        <rect x="24" y="108" width="72" height="9" rx="4.5" fill="#111" />
+        <rect x="24" y="112" width="72" height="10" rx="5" fill="#fff" />
+        <circle cx="60" cy="40" r="24" fill="#FDD8B8" />
+        <path
+          d="M40 22 Q60 6 80 22 L80 30 Q60 20 40 30 Z"
+          fill="#fff"
+          stroke="#eee"
+        />
+        <path d="M36 26 Q34 14 44 10 Q38 22 44 28 Z" fill="#fff" />
+        <circle cx="84" cy="22" r="6" fill="#fff" />
+        <circle cx="50" cy="42" r="3" fill="#333" />
+        <circle cx="70" cy="42" r="3" fill="#333" />
+        <circle cx="42" cy="48" r="5" fill="#F8A5A5" opacity="0.7" />
+        <circle cx="78" cy="48" r="5" fill="#F8A5A5" opacity="0.7" />
+        <path d="M40 30 Q60 60 80 30 Q84 52 60 56 Q36 52 40 30 Z" fill="#fff" />
+        <path d="M52 50 Q60 56 68 50 Q60 62 52 50 Z" fill="#B56576" />
+      </svg>
+
+      <svg
+        class="character grinch"
+        viewBox="0 0 120 130"
+        role="img"
+        aria-label="A grumpy green creature"
+      >
+        <ellipse cx="60" cy="120" rx="30" ry="8" fill="rgba(0,0,0,0.15)" />
+        <path d="M32 116 Q30 70 60 66 Q90 70 88 116 Z" fill="#2E7D32" />
+        <circle cx="60" cy="38" r="24" fill="#66BB6A" />
+        <path
+          d="M40 26 Q44 6 60 10 Q76 6 80 26 Q70 16 60 22 Q50 16 40 26 Z"
+          fill="#4CAF50"
+        />
+        <path d="M36 18 L22 8 L34 24 Z" fill="#66BB6A" />
+        <path d="M84 18 L98 8 L86 24 Z" fill="#66BB6A" />
+        <path d="M42 36 Q52 30 58 38 Q52 42 42 36 Z" fill="#fff" />
+        <path d="M78 36 Q68 30 62 38 Q68 42 78 36 Z" fill="#fff" />
+        <circle cx="52" cy="37" r="2.6" fill="#1B5E20" />
+        <circle cx="68" cy="37" r="2.6" fill="#1B5E20" />
+        <path d="M46 50 Q60 44 74 50 Q60 54 46 50 Z" fill="#33691E" />
+        <path d="M70 26 Q84 20 90 30 Q80 30 70 26 Z" fill="#4CAF50" />
+      </svg>
+    </div>
+
+    <div class="gift-surprise hidden" id="giftSurprise">
+      <div class="surprise-card">
+        <div class="surprise-emoji">🎁✨</div>
+        <p id="surpriseText">Merry Christmas</p>
+      </div>
+    </div>
+
+    <!-- ===== HERO TEXT ===== -->
+    <header class="hero">
+      <h1 class="xmas-title">
+        <span class="title-line">Merry</span>
+        <span class="title-line title-big"
+          >Christmas<span class="snow-cap">❄️</span></span
+        >
+      </h1>
+      <p class="hero-sub">tap the gifts under the tree 🌲</p>
+    </header>
+
+    <!-- ===== MESSAGE (revealed by the gift) ===== -->
+    <section class="scene message-scene hidden" id="messageScene">
+      <div class="message-card">
+        <div class="message-sticker" aria-hidden="true">🎆</div>
+        <h2>massage:</h2>
+        <p class="message-text">
+          Thanks sa pagpa kilig nako balik kay ni balik ra akong daan nga ako.
+          Magbinuang unta ko sa music pero basin different tag humor
+        </p>
+        <p class="message-sign">— Orange Flavor</p>
+      </div>
+    </section>
+
+    <!-- ===== SCATTERED MEME POLAROIDS ===== -->
+    <section class="scene memes-scene hidden" id="memesScene">
+      <h2 class="memes-title">Wishing you a wish me wep wish me neyney</h2>
+      <div class="meme-floor" id="memeFloor"></div>
+    </section>
+
+    <!-- ===== SECRET NOTE ===== -->
+    <footer class="scene secret-note hidden" id="secretNote">
+      <p>🔒 please don't share to anyone — for your eyes only 👀</p>
+    </footer>
+
+    <!-- Music button -->
+    <button
+      class="music-btn"
+      id="musicBtn"
+      type="button"
+      aria-pressed="false"
+      aria-label="Play Christmas jingle"
+    >
+      🔇
+    </button>
+
+    <script src="js/script.js?v=3"></script>
+  </body>
+</html>
